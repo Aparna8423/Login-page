@@ -1,0 +1,177 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f8f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    overflow-x: hidden;
+}
+
+
+.navbar {
+    background-color: #ff6347; 
+    padding: 15px 50px;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.navbar nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.navbar nav ul li {
+    margin-right: 30px;
+}
+
+.navbar nav ul li a {
+    text-decoration: none;
+    color: white; 
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.navbar nav ul li a:hover,
+.navbar nav ul li a.active {
+    color: #f0f0f0; /
+}
+
+
+.page-switcher {
+    flex-grow: 1;
+    position: relative;
+    width: 100%;
+  
+    padding-top: 60px; 
+}
+
+.page-switcher {
+    flex-grow: 1;
+    position: relative;
+    width: 100%;
+    padding-top: 70px; 
+}
+
+.view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    visibility: hidden; 
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out, visibility 0s 0.5s;
+}
+
+.view.active-view {
+    visibility: visible; 
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+
+
+.main-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+}
+
+.left-panel {
+    background-color: #ff6347; 
+    color: white;
+    overflow: hidden;
+}
+
+.left-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100px;
+    bottom: 0;
+    width: 250px; 
+    background-color: white;
+    border-radius: 50%;
+    transform: translateX(50%); 
+}
+
+.left-panel .content {
+    position: relative;
+    z-index: 5;
+    text-align: left;
+    max-width: 350px;
+}
+
+.right-panel {
+    background-color: white;
+}
+
+.form-container {
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    background-color: #f0f0f0; 
+    border-radius: 30px;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.submit-btn {
+    background-color: #ff6347;
+    color: white;
+    border: none;
+    padding: 12px 60px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(255, 99, 71, 0.4);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.toggle-btn {
+    background-color: white;
+    color: #ff6347;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+
+@media (max-width: 850px) {
+
+    .main-container {
+        flex-direction: column;
+    }
+}
